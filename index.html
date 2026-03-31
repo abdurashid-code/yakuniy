@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Yangiyul Namoz Vaqtlari</title>
+    <style>
+        /* Asosiy fon va dizayn */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            width: 350px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #fdbb2d;
+        }
+
+        .date {
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .time-row:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        .prayer-name {
+            font-weight: bold;
+        }
+
+        .prayer-time {
+            color: #fdbb2d;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1em;
+        }
+
+        #city {
+            font-style: italic;
+            color: #4facfe;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Namoz Vaqtlari</h2>
+    <div id="city">Yangiyul shahri</div>
+    <div class="date" id="current-date">--:--:--</div>
+    
+    <div id="times-list">
+        <div class="time-row"><span class="prayer-name">Bomdod</span> <span class="prayer-time" id="fajr">--:--</span></div>
+        <div class="time-row"><span class="prayer-name">Quyosh</span> <span class="prayer-time" id="sunrise">--:--</span></div>
+        <div class="time-row"><span class="prayer-name">Peshin</span> <span class="prayer-time" id="dhuhr">--:--</span></div>
+        <div class="time-row"><span class="prayer-name">Asr</span> <span class="prayer-time" id="asr">--:--</span></div>
+        <div class="time-row"><span class="prayer-name">Shom</span> <span class="prayer-time" id="maghrib">--:--</span></div>
+        <div class="time-row"><span class="prayer-name">Xufton</span> <span class="prayer-time" id="isha">--:--</span></div>
+    </div>
+</div>
+
+<script>
+    async function getPrayerTimes() {
+        const city = "Yangiyul shahri";
+        const country = "Uzbekistan";
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${city}&country=${country}&method=3`;
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            const timings = data.data.timings;
+            const date = data.data.date.readable;
+
+            document.getElementById('current-date').innerText = date;
+            document.getElementById('fajr').innerText = timings.Fajr;
+            document.getElementById('sunrise').innerText = timings.Sunrise;
+            document.getElementById('dhuhr').innerText = timings.Dhuhr;
+            document.getElementById('asr').innerText = timings.Asr;
+            document.getElementById('maghrib').innerText = timings.Maghrib;
+            document.getElementById('isha').innerText = timings.Isha;
+        } catch (error) {
+            console.log("Xatolik yuz berdi:", error);
+        }
+    }
+
+    getPrayerTimes();
+</script>
+
+</body>
+</html>
+        
